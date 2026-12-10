@@ -1,7 +1,7 @@
 import "./Registration.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance.js";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export default function Signup() {
     }
 
     try {
-      const response = await axiosInstance.post("/auth/login", {
+      const response = await axiosInstance.post("/auth/register", {
         name,
         email,
         password,
@@ -30,7 +30,7 @@ export default function Signup() {
       console.log(response.data);
       navigate("/login");
     } catch (error) {
-      console.log(error.respose?.data || error.message);
+      console.log(error.response?.data || error.message);
     }
   }
 
