@@ -1,0 +1,77 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.home-container {
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.home-navbar {
+    height: 70px;
+    padding: 0 8%;
+    background: #1e293b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.home-navbar h2 {
+    margin: 0;
+}
+
+.home-navbar button {
+    padding: 10px 22px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.home-navbar button:hover {
+    background: #dc2626;
+}
+
+.home-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 30px;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.welcome-card h1 {
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.status-badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}

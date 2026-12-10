@@ -1,0 +1,44 @@
+
+.not-found-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.not-found-container h1 {
+    margin: 0;
+    color: #2563eb;
+    font-size: 100px;
+}
+
+.not-found-container h2 {
+    margin: 10px 0;
+    color: #1e293b;
+}
+
+.not-found-container p {
+    color: #64748b;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.not-found-container button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.not-found-container button:hover {
+    background: #1d4ed8;
+}
