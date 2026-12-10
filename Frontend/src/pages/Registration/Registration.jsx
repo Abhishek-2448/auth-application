@@ -21,14 +21,11 @@ export default function Signup() {
     }
 
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        {
-          name,
-          email,
-          password,
-        },
-      );
+      const response = await axiosInstance.post("/auth/login", {
+        name,
+        email,
+        password,
+      });
 
       console.log(response.data);
       navigate("/login");
