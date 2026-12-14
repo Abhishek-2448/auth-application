@@ -37,6 +37,12 @@ export const registerUser = async (req, res) => {
   } catch (error) {
     console.error("Registration error:", error);
 
+    if (error.code === "ER_DUP_ENTRY") {
+      return res.status(409).json({
+        message: "Email already registered",
+      });
+    }
+
     return res.status(500).json({
       message: "Registration failed. Please try again later.",
     });
@@ -58,8 +64,8 @@ export const loginUser = async (req, res) => {
     ]);
 
     if (users.length === 0) {
-      return res.status(404).json({
-        message: "User not found. Please register first.",
+      return res.status(401).json({
+        message: "Invalid email or password",
       });
     }
 

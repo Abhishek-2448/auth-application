@@ -121,6 +121,12 @@
   color: #4338ca;
 }
 
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
 @media (max-width: 768px) {
   .signup-page {
     flex-direction: column;

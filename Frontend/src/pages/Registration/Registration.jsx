@@ -7,6 +7,7 @@ export default function Signup() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -21,16 +22,20 @@ export default function Signup() {
     }
 
     try {
+      setErrorMessage("");
+
       const response = await axiosInstance.post("/auth/register", {
         name,
         email,
         password,
       });
 
-      console.log(response.data);
       navigate("/login");
     } catch (error) {
-      console.log(error.response?.data || error.message);
+      setErrorMessage(
+        error.response?.data?.message ||
+          "Registration failed. Please try again.",
+      );
     }
   }
 
@@ -44,6 +49,7 @@ export default function Signup() {
         <form className="login-form" onSubmit={handleSubmit}>
           <h1>Welcome to Auth!</h1>
           <p className="form-description">Register your new account.</p>
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
 
           <div className="form-group">
             <label htmlFor="name">Fullname</label>
