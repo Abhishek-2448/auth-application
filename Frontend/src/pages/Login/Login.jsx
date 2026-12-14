@@ -6,6 +6,7 @@ import axiosInstance from "../../api/axiosInstance.js";
 export default function Login() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -14,15 +15,19 @@ export default function Login() {
     const password = formData.get("password");
 
     try {
+      setErrorMessage("");
+
       const response = await axiosInstance.post("/auth/login", {
         email,
         password,
       });
-      console.log(response.data);
+
       sessionStorage.setItem("token", response.data.token);
       navigate("/");
     } catch (error) {
-      console.log(error.response?.data || error.message);
+      setErrorMessage(
+        error.response?.data?.message || "Login failed. Please try again.",
+      );
     }
   }
 
@@ -38,6 +43,7 @@ export default function Login() {
           <p className="form-description">
             Sign in to continue to your account.
           </p>
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
 
           <div className="form-group">
             <label htmlFor="email">Email address</label>

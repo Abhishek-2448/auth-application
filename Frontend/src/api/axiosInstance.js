@@ -15,12 +15,20 @@ axiosInstance.interceptors.request.use((config)=>{
 });
 
 
+
 axiosInstance.interceptors.response.use(
     (response) => {
         return response;
     },
     (error) => {
-        if (error.response?.status === 401) {
+        const isLoginRequest = error.config?.url?.includes("/auth/login");
+        const token = sessionStorage.getItem("token");
+
+        if (
+            error.response?.status === 401 &&
+            token &&
+            !isLoginRequest
+        ) {
             sessionStorage.removeItem("token");
             window.location.href = "/login";
         }
@@ -28,5 +36,6 @@ axiosInstance.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
 
 export default axiosInstance;
