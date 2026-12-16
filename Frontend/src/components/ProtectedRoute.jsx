@@ -6,6 +6,8 @@ function ProtectedRoute({ children }) {
 
   if (!isTokenValid(token)) {
     sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+
     return <Navigate to="/login" replace />;
   }
 

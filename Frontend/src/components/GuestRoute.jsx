@@ -10,6 +10,7 @@ function GuestRoute({ children }) {
 
   if (token) {
     sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
   }
 
   return children;
