@@ -6,6 +6,10 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 dotenv.config();
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is missing in environment variables");
+  process.exit(1);
+}
 const app = express();
 app.use(
   cors({
@@ -21,7 +25,6 @@ const PORT = process.env.PORT || 5000;
 app.get("/", (req, res) => {
   res.send("Backend is running");
 });
-
 
 app.use("/api/auth", authRoutes);
 

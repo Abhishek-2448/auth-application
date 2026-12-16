@@ -1,4 +1,3 @@
-
 import pool from "../config/db.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -37,7 +36,7 @@ export const registerUser = async (req, res) => {
 
     const [existingUser] = await pool.query(
       "SELECT * FROM users WHERE email = ?",
-      [email]
+      [email],
     );
 
     if (existingUser.length > 0) {
@@ -50,7 +49,7 @@ export const registerUser = async (req, res) => {
 
     const [result] = await pool.query(
       "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-      [name, email, hashedPassword]
+      [name, email, hashedPassword],
     );
 
     return res.status(201).json({
@@ -91,10 +90,9 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    const [users] = await pool.query(
-      "SELECT * FROM users WHERE email = ?",
-      [email]
-    );
+    const [users] = await pool.query("SELECT * FROM users WHERE email = ?", [
+      email,
+    ]);
 
     if (users.length === 0) {
       return res.status(401).json({
@@ -104,10 +102,7 @@ export const loginUser = async (req, res) => {
 
     const user = users[0];
 
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({
@@ -118,7 +113,10 @@ export const loginUser = async (req, res) => {
     const token = jwt.sign(
       { id: user.id, role: user.role },
       process.env.JWT_SECRET,
-      { expiresIn: "1d" }
+      {
+        expiresIn: "1d",
+        algorithm: "HS256",
+      },
     );
 
     return res.status(200).json({
