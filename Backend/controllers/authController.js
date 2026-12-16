@@ -21,7 +21,6 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    // Password validation applies to new registrations
     if (password.length < 8) {
       return res.status(400).json({
         message: "Password must be at least 8 characters long.",
@@ -35,7 +34,7 @@ export const registerUser = async (req, res) => {
     }
 
     const [existingUser] = await pool.query(
-      "SELECT * FROM users WHERE email = ?",
+      "SELECT id FROM users WHERE email = ?",
       [email],
     );
 
@@ -90,9 +89,10 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    const [users] = await pool.query("SELECT * FROM users WHERE email = ?", [
-      email,
-    ]);
+    const [users] = await pool.query(
+      "SELECT id, name, email, password, role FROM users WHERE email = ?",
+      [email],
+    );
 
     if (users.length === 0) {
       return res.status(401).json({
