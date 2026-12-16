@@ -4,6 +4,7 @@ import pool from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import cors from "cors";
 import dotenv from "dotenv";
+import helmet from "helmet";
 
 dotenv.config();
 if (!process.env.JWT_SECRET) {
@@ -15,6 +16,8 @@ if (!process.env.FRONTEND_URL) {
   process.exit(1);
 }
 const app = express();
+app.use(helmet());
+
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
