@@ -7,9 +7,11 @@ export default function Signup() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   async function handleSubmit(event) {
     event.preventDefault();
+    if (isLoading) return;
 
     const formData = new FormData(event.currentTarget);
     const name = formData.get("name");
@@ -17,9 +19,11 @@ export default function Signup() {
     const password = formData.get("password");
     const confirmPassword = formData.get("confirmPassword");
     if (password !== confirmPassword) {
-      alert("Passwords do not match");
+      setErrorMessage("Passwords do not match");
       return;
     }
+
+    setIsLoading(true);
 
     try {
       setErrorMessage("");
@@ -36,6 +40,8 @@ export default function Signup() {
         error.response?.data?.message ||
           "Registration failed. Please try again.",
       );
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -124,8 +130,8 @@ export default function Signup() {
             Existing user. <a href="/login">Click Here</a>
           </span>
 
-          <button className="login-button" type="submit">
-            Register
+          <button className="login-button" type="submit" disabled={isLoading}>
+            {isLoading ? "Registering..." : "Register"}
           </button>
         </form>
       </section>
