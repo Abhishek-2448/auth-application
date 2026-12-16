@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "./Login.css";
 import axiosInstance from "../../api/axiosInstance.js";
@@ -86,7 +86,7 @@ export default function Login() {
           </div>
 
           <span>
-            New user. <a href="/signup">Click Here</a>
+            New user. <Link to="/signup">Click Here</Link>
           </span>
 
           <button className="login-button" type="submit" disabled={isLoading}>
