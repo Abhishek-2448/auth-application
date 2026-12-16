@@ -34,6 +34,20 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 
+app.use((req, res) => {
+  return res.status(404).json({
+    message: "Route not found",
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+
+  return res.status(500).json({
+    message: "Internal server error. Please try again later.",
+  });
+});
+
 const startServer = async () => {
   try {
     await pool.query("SELECT 1");
