@@ -6,6 +6,7 @@ import axiosInstance from "../../api/axiosInstance.js";
 export default function Login() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   async function handleSubmit(event) {
     event.preventDefault();
@@ -13,6 +14,8 @@ export default function Login() {
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
     const password = formData.get("password");
+    if (isLoading) return;
+    setIsLoading(true);
 
     try {
       setErrorMessage("");
@@ -28,6 +31,8 @@ export default function Login() {
       setErrorMessage(
         error.response?.data?.message || "Login failed. Please try again.",
       );
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -84,8 +89,8 @@ export default function Login() {
             New user. <a href="/signup">Click Here</a>
           </span>
 
-          <button className="login-button" type="submit">
-            Login
+          <button className="login-button" type="submit" disabled={isLoading}>
+            {isLoading ? "Logging in..." : "Login"}
           </button>
         </form>
       </section>
