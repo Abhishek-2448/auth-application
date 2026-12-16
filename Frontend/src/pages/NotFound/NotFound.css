@@ -42,3 +42,7 @@
 .not-found-container button:hover {
     background: #1d4ed8;
 }
+.not-found-container button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
