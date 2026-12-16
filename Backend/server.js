@@ -22,7 +22,9 @@ app.use(
 );
 
 app.use(express.json());
-app.use("/api/test", testRoutes);
+if (process.env.NODE_ENV !== "production") {
+  app.use("/api/test", testRoutes);
+}
 
 const PORT = process.env.PORT || 5000;
 
