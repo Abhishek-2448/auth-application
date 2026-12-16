@@ -93,6 +93,13 @@
 .login-button:hover {
   background: #4338ca;
 }
+
+.login-button:disabled {
+  background: #4f46e5;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .login-form span {
   display: block;
   margin-bottom: 20px;
