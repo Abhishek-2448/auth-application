@@ -10,13 +10,17 @@ if (!process.env.JWT_SECRET) {
   console.error("JWT_SECRET is missing in environment variables");
   process.exit(1);
 }
+if (!process.env.FRONTEND_URL) {
+  console.error("FRONTEND_URL is missing in environment variables");
+  process.exit(1);
+}
 const app = express();
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
-    credentials: true,
   }),
 );
+
 app.use(express.json());
 app.use("/api/test", testRoutes);
 
