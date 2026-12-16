@@ -9,6 +9,7 @@ export default function Signup() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
   async function handleSubmit(event) {
     event.preventDefault();
     if (isLoading) return;
@@ -18,6 +19,7 @@ export default function Signup() {
     const email = formData.get("email");
     const password = formData.get("password");
     const confirmPassword = formData.get("confirmPassword");
+
     if (password !== confirmPassword) {
       setErrorMessage("Passwords do not match");
       return;
@@ -28,7 +30,7 @@ export default function Signup() {
     try {
       setErrorMessage("");
 
-      const response = await axiosInstance.post("/auth/register", {
+      await axiosInstance.post("/auth/register", {
         name,
         email,
         password,
@@ -55,7 +57,12 @@ export default function Signup() {
         <form className="login-form" onSubmit={handleSubmit}>
           <h1>Welcome to Auth!</h1>
           <p className="form-description">Register your new account.</p>
-          {errorMessage && <p className="error-message">{errorMessage}</p>}
+
+          {errorMessage && (
+            <p className="error-message" role="alert">
+              {errorMessage}
+            </p>
+          )}
 
           <div className="form-group">
             <label htmlFor="name">Fullname</label>

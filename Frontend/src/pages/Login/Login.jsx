@@ -8,12 +8,14 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
   async function handleSubmit(event) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
     const password = formData.get("password");
+
     if (isLoading) return;
     setIsLoading(true);
 
@@ -48,7 +50,12 @@ export default function Login() {
           <p className="form-description">
             Sign in to continue to your account.
           </p>
-          {errorMessage && <p className="error-message">{errorMessage}</p>}
+
+          {errorMessage && (
+            <p className="error-message" role="alert">
+              {errorMessage}
+            </p>
+          )}
 
           <div className="form-group">
             <label htmlFor="email">Email address</label>
